@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KasPerelek" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/emerald_800</item>
+        <item name="colorPrimaryDark">@color/emerald_800</item>
+        <item name="colorAccent">@color/emerald_700</item>
+        <item name="android:statusBarColor">@color/emerald_800</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+    </style>
+</resources>
