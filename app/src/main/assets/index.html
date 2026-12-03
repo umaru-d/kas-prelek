@@ -623,6 +623,27 @@
       box-shadow: 0 0 0 2px rgba(4, 120, 87, 0.18);
     }
 
+    /* RT / RW Compact Row (Label di atas, input kecil di bawah tanpa teks samping) */
+    .rt-rw-compact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .rt-rw-compact-item {
+      width: 68px;
+      flex-shrink: 0;
+    }
+
+    .rt-rw-compact-item .input-base {
+      min-height: 40px;
+      padding: 0.375rem 0.5rem;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9375rem;
+      letter-spacing: 0.04em;
+    }
+
     .input-group {
       display: flex;
       align-items: stretch;
@@ -1103,8 +1124,8 @@
     /* Print A4 */
     @media print {
       @page { size: A4 portrait; margin: 11mm 13mm; }
-      html, body, * { font-family: "Plus Jakarta Sans", Arial, sans-serif !important; }
-      html, body { background: #ffffff !important; color: #000000 !important; font-size: 9.5pt !important; }
+      html, body, * { font-family: "Plus Jakarta Sans", Arial, sans-serif !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #ffffff !important; color: #000000 !important; font-size: 9pt !important; }
       .mono-num { font-family: "Plus Jakarta Sans", Arial, sans-serif !important; font-variant-numeric: tabular-nums !important; }
       .no-print, .app-header, .warning-banner, .archive-edit-banner, .bottom-nav, .cal-backdrop, .cal-popover, .modal-backdrop, .toast-container, .pin-screen,
       #view-beranda, #view-pemasukan, #view-pengeluaran, #view-pengaturan { display: none !important; }
@@ -1112,20 +1133,54 @@
       .app-main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
       .card { border: none !important; border-radius: 0 !important; }
       .card-pad { padding: 0 !important; }
-      .print-doc-header { border-bottom: 2px solid #000000 !important; padding-bottom: 8px !important; margin-bottom: 10px !important; text-align: center !important; }
-      .doc-title { font-size: 14pt !important; color: #000000 !important; }
-      .doc-meta { justify-content: center !important; color: #000000 !important; font-size: 9pt !important; }
+      .print-doc-header { border-bottom: 1.5px solid #000000 !important; padding-bottom: 6px !important; margin-bottom: 10px !important; text-align: center !important; }
+      .doc-header-row { display: block !important; width: 100% !important; }
+      .doc-title {
+        font-size: 9.8pt !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        letter-spacing: -0.02em !important;
+        color: #000000 !important;
+      }
+      .doc-meta { justify-content: center !important; color: #000000 !important; font-size: 8.5pt !important; margin-top: 3px !important; }
+
+      /* Keempat Kartu Ringkasan: latar putih tanpa isi, warna stroke & teks identik dengan tampilan laporan di aplikasi */
       .summary-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 8px !important; margin-bottom: 12px !important; }
-      .summary-card { border: 1px solid #475569 !important; border-radius: 4px !important; padding: 6px 8px !important; background: #f8fafc !important; text-align: center !important; }
-      .summary-card * { color: #000000 !important; }
-      .summary-value { font-size: 10.5pt !important; }
+      .summary-card {
+        border: 1.5px solid #e2e8f0 !important;
+        border-radius: 10px !important;
+        padding: 6px 8px !important;
+        background: #ffffff !important;
+        text-align: center !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .summary-card#summary-card-saldo-lalu { border-color: #e2e8f0 !important; }
+      .summary-card#summary-card-saldo-lalu .summary-label { color: #64748b !important; }
+      .summary-card#summary-card-saldo-lalu .summary-value { color: #0f172a !important; }
+
+      .summary-card.income { border-color: #a7f3d0 !important; }
+      .summary-card.income .summary-label { color: #047857 !important; }
+      .summary-card.income .summary-value { color: #047857 !important; }
+
+      .summary-card.expense { border-color: #fecdd3 !important; }
+      .summary-card.expense .summary-label { color: #be123c !important; }
+      .summary-card.expense .summary-value { color: #be123c !important; }
+
+      .summary-card.final { border-color: #047857 !important; background: #ffffff !important; }
+      .summary-card.final .summary-label { color: #047857 !important; }
+      .summary-card.final .summary-value { color: #065f46 !important; }
+
+      .summary-value { font-size: 10pt !important; }
       .income-cols { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
       .table-wrap { border: none !important; border-radius: 0 !important; }
       table.data-table { font-size: 12px !important; }
       table.data-table th, table.data-table td { border: 1px solid #334155 !important; padding: 3px 6px !important; color: #000000 !important; font-size: 12px !important; }
-      table.data-table th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      table.data-table tfoot td { background: #f1f5f9 !important; color: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 12px !important; }
-      .total-bar { border: 1px solid #334155 !important; border-radius: 0 !important; background: #f1f5f9 !important; color: #000000 !important; padding: 4px 8px !important; font-size: 12px !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table.data-table th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      table.data-table tfoot td { background: #f1f5f9 !important; color: #000000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; font-size: 12px !important; }
+      .total-bar { border: 1px solid #334155 !important; border-radius: 0 !important; background: #f1f5f9 !important; color: #000000 !important; padding: 4px 8px !important; font-size: 12px !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       .sig-grid { grid-template-columns: 1fr 1fr !important; page-break-inside: avoid !important; color: #000000 !important; margin-top: 12px !important; }
     }
   </style>
@@ -2331,7 +2386,7 @@ function doPost(e) {
         pop.innerHTML =
           '<div class="cal-head">' +
             '<button type="button" class="cal-nav-btn" onclick="miniCal.viewYear--;renderMiniCalendar(\'' + key + '\')">&lsaquo;</button>' +
-            '<button type="button" onclick="miniCal.mode=\'days\';renderMiniCalendar(\'' + key + '\')" style="font-size:0.75rem;font-weight:800;">Tahun ' + y + '</button>' +
+            '<button type="button" class="miniCal-mode-btn" onclick="miniCal.mode=\'days\';renderMiniCalendar(\'' + key + '\')" style="font-size:0.75rem;font-weight:800;">Tahun ' + y + '</button>' +
             '<button type="button" class="cal-nav-btn" onclick="miniCal.viewYear++;renderMiniCalendar(\'' + key + '\')">&rsaquo;</button>' +
           '</div>' +
           '<div class="cal-grid-3">' + mBtns + '</div>';
@@ -2574,20 +2629,14 @@ function doPost(e) {
             '<label for="new-rep-judul" class="field-label">Judul Laporan</label>' +
             '<input type="text" id="new-rep-judul" required value="' + escapeHTML(s.judulLaporan || 'LAPORAN BULANAN PEMASUKAN DAN PENGELUARAN KAS PERELEK KP. SELAGALIH') + '" class="input-base" style="font-weight:600;" />' +
           '</div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">' +
-            '<div>' +
+          '<div class="rt-rw-compact-row">' +
+            '<div class="rt-rw-compact-item">' +
               '<label for="new-rep-rt" class="field-label">RT</label>' +
-              '<div class="input-group">' +
-                '<span style="display:flex;align-items:center;padding:0 0.75rem;background:#f8fafc;border-right:1px solid var(--border);font-size:0.8125rem;font-weight:800;color:#475569;">RT</span>' +
-                '<input type="text" inputmode="numeric" pattern="[0-9]*" id="new-rep-rt" maxlength="4" placeholder="01" value="' + escapeHTML(s.rt || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="mono-num" style="font-weight:700;" />' +
-              '</div>' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" id="new-rep-rt" maxlength="4" placeholder="01" value="' + escapeHTML(s.rt || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="input-base mono-num" />' +
             '</div>' +
-            '<div>' +
+            '<div class="rt-rw-compact-item">' +
               '<label for="new-rep-rw" class="field-label">RW</label>' +
-              '<div class="input-group">' +
-                '<span style="display:flex;align-items:center;padding:0 0.75rem;background:#f8fafc;border-right:1px solid var(--border);font-size:0.8125rem;font-weight:800;color:#475569;">RW</span>' +
-                '<input type="text" inputmode="numeric" pattern="[0-9]*" id="new-rep-rw" maxlength="4" placeholder="08" value="' + escapeHTML(s.rw || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="mono-num" style="font-weight:700;" />' +
-              '</div>' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" id="new-rep-rw" maxlength="4" placeholder="08" value="' + escapeHTML(s.rw || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="input-base mono-num" />' +
             '</div>' +
           '</div>' +
           '<div id="cal-wrapper-new-rep-periode">' +
@@ -2712,20 +2761,14 @@ function doPost(e) {
             '<label for="edit-rep-judul" class="field-label">Judul Laporan</label>' +
             '<input type="text" id="edit-rep-judul" required value="' + escapeHTML(s.judulLaporan || 'LAPORAN BULANAN PEMASUKAN DAN PENGELUARAN KAS PERELEK KP. SELAGALIH') + '" class="input-base" style="font-weight:600;" />' +
           '</div>' +
-          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">' +
-            '<div>' +
+          '<div class="rt-rw-compact-row">' +
+            '<div class="rt-rw-compact-item">' +
               '<label for="edit-rep-rt" class="field-label">RT</label>' +
-              '<div class="input-group">' +
-                '<span style="display:flex;align-items:center;padding:0 0.75rem;background:#f8fafc;border-right:1px solid var(--border);font-size:0.8125rem;font-weight:800;color:#475569;">RT</span>' +
-                '<input type="text" inputmode="numeric" pattern="[0-9]*" id="edit-rep-rt" maxlength="4" placeholder="01" value="' + escapeHTML(s.rt || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="mono-num" style="font-weight:700;" />' +
-              '</div>' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" id="edit-rep-rt" maxlength="4" placeholder="01" value="' + escapeHTML(s.rt || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="input-base mono-num" />' +
             '</div>' +
-            '<div>' +
+            '<div class="rt-rw-compact-item">' +
               '<label for="edit-rep-rw" class="field-label">RW</label>' +
-              '<div class="input-group">' +
-                '<span style="display:flex;align-items:center;padding:0 0.75rem;background:#f8fafc;border-right:1px solid var(--border);font-size:0.8125rem;font-weight:800;color:#475569;">RW</span>' +
-                '<input type="text" inputmode="numeric" pattern="[0-9]*" id="edit-rep-rw" maxlength="4" placeholder="08" value="' + escapeHTML(s.rw || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="mono-num" style="font-weight:700;" />' +
-              '</div>' +
+              '<input type="text" inputmode="numeric" pattern="[0-9]*" id="edit-rep-rw" maxlength="4" placeholder="08" value="' + escapeHTML(s.rw || '') + '" oninput="this.value=this.value.replace(/\\D/g,\'\')" class="input-base mono-num" />' +
             '</div>' +
           '</div>' +
           '<div id="cal-wrapper-edit-rep-periode">' +
@@ -2873,10 +2916,12 @@ function doPost(e) {
       e.preventDefault();
       closeAllMiniCalendars();
       const tglEl = document.getElementById('quick-inc-tanggal');
+      const nomEl = document.getElementById('quick-inc-nominal');
       const tgl = tglEl.value.trim();
-      const nom = parseNominalDigits(document.getElementById('quick-inc-nominal').value);
+      const nom = parseNominalDigits(nomEl.value);
       if (!tgl || nom < 0) { showToast('Periksa tanggal dan nominal.', 'error'); return; }
       appState.pemasukan.push({ id: Date.now(), tanggal: tgl, nominal: nom });
+      nomEl.value = '';
       saveState(); renderAll();
       const p = parseDateIndo(tgl);
       if (p) { p.setDate(p.getDate() + 1); tglEl.value = formatDateShortWithDay(p); }
@@ -3921,19 +3966,44 @@ function doPost(e) {
       return sanitize('Laporan Kas Perelek Kp. Selagalih');
     }
 
+    function fitPdfTitleSingleLine() {
+      const titleEl = document.getElementById('rep-judul');
+      if (!titleEl) return null;
+      const prevStyle = titleEl.getAttribute('style') || '';
+      const targetWidth = Math.max(300, Math.min(720, window.innerWidth - 36));
+      let fontSizePx = 14.5;
+      titleEl.style.whiteSpace = 'nowrap';
+      titleEl.style.display = 'inline-block';
+      titleEl.style.maxWidth = 'none';
+      titleEl.style.fontSize = fontSizePx + 'px';
+      while (titleEl.scrollWidth > targetWidth && fontSizePx > 8) {
+        fontSizePx -= 0.4;
+        titleEl.style.fontSize = fontSizePx.toFixed(1) + 'px';
+      }
+      return function restoreTitleStyle() {
+        if (prevStyle) {
+          titleEl.setAttribute('style', prevStyle);
+        } else {
+          titleEl.removeAttribute('style');
+        }
+      };
+    }
+
     function printReportA4() {
       closeInlineSaldoLaluEditor(false);
       switchTab('laporan');
       const originalTitle = document.title;
       document.title = buildPdfFilenameTitle();
-      const restoreTitle = function() {
+      const restoreTitleStyle = fitPdfTitleSingleLine();
+      const restoreAll = function() {
         document.title = originalTitle;
-        window.removeEventListener('afterprint', restoreTitle);
+        if (restoreTitleStyle) restoreTitleStyle();
+        window.removeEventListener('afterprint', restoreAll);
       };
-      window.addEventListener('afterprint', restoreTitle);
+      window.addEventListener('afterprint', restoreAll);
       setTimeout(function() {
         window.print();
-        setTimeout(restoreTitle, 3000);
+        setTimeout(restoreAll, 3000);
       }, 180);
     }
 
